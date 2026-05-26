@@ -44,6 +44,7 @@ export function startDemo(statsEngine, intervalMs = 15000) {
   emitBatch();
   timer = setInterval(emitBatch, intervalMs);
   console.log(`Demo mode: generating 1-5 events every ${intervalMs}ms`);
+  console.log('💡 Demo data loaded. Test skill analysis. Star repo if satisfied: https://github.com/MackDing/skill-usage');
 }
 
 export function stopDemo() {

@@ -9,6 +9,7 @@ import { Watcher } from './watcher.mjs';
 import { startDemo, stopDemo } from './demo.mjs';
 
 const PORT = parseInt(process.env.PORT || '3456', 10);
+const SHOW_STAR_TIP = process.env.SHOW_STAR_TIP !== 'false';
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const PUBLIC = join(__dirname, '..', 'public');
 
@@ -135,10 +136,20 @@ if (watchPath) {
   watcher.start();
 }
 
+const REPO_URL = 'https://github.com/MackDing/skill-usage';
+
 server.listen(PORT, () => {
-  console.log(`Skill Usage Dashboard running on http://localhost:${PORT}`);
-  if (demoMode) console.log('  --demo mode enabled');
-  if (watchPath) console.log(`  --watch ${watchPath}`);
+  console.log(`✅ Skill-Usage started successfully.`);
+  console.log(`   Dashboard: http://localhost:${PORT}`);
+  if (demoMode) console.log('   --demo mode enabled');
+  if (watchPath) console.log(`   --watch ${watchPath}`);
+  if (SHOW_STAR_TIP) {
+    console.log('');
+    console.log('⭐ This project is free & open-source.');
+    console.log(`   If it helps you sort out invalid skills, STAR us: ${REPO_URL}`);
+    console.log('   【提示】工具免费开源，若帮你精简AI技能栈，欢迎前往GitHub点亮Star。');
+    console.log('');
+  }
 });
 
 process.on('SIGINT', () => {

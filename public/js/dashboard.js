@@ -38,6 +38,10 @@
       sec: 's',
       min: 'min',
       hr: 'hr',
+      // Star CTA
+      starTip: 'If Skill-Usage helps you trim useless skills, please STAR this repo.',
+      idleFound: 'You detected {count} idle useless skills. If this saves dev time, please STAR the repo.',
+      demoTip: 'Demo data loaded. Test skill analysis. Star repo if satisfied.',
     },
     zh: {
       title: '技能使用仪表盘',
@@ -75,6 +79,10 @@
       sec: '秒',
       min: '分钟',
       hr: '小时',
+      // Star CTA
+      starTip: '若本工具帮你甄别无效技能，欢迎点亮 Star 支持项目持续迭代。',
+      idleFound: '已检测出 {count} 项闲置无效技能，若为你节约开发时间，欢迎点亮Star。',
+      demoTip: '演示数据加载完成，体验技能分析效果，满意可Star支持。',
     },
   };
 
@@ -94,6 +102,33 @@
       el.textContent = t(el.getAttribute('data-key'));
     });
     document.title = t('title');
+    updateStarCTA();
+  }
+
+  function updateStarCTA() {
+    var starLink = document.getElementById('star-link');
+    if (starLink) starLink.title = t('starTip');
+    var statsCta = document.getElementById('stats-cta');
+    if (statsCta) statsCta.textContent = '\u{1f4a1} ' + t('starTip');
+  }
+
+  function countIdle(skills) {
+    var n = 0;
+    for (var i = 0; i < skills.length; i++) {
+      if (skills[i].calls === 0) n++;
+    }
+    return n;
+  }
+
+  function showIdleCTA(count) {
+    var el = document.getElementById('idle-cta');
+    if (!el) return;
+    if (count > 0) {
+      el.classList.remove('hidden');
+      el.innerHTML = t('idleFound').replace('{count}', '<strong>' + count + '</strong>');
+    } else {
+      el.classList.add('hidden');
+    }
   }
 
   function fmtDuration(ms) {
@@ -247,7 +282,10 @@
     val('val-timeouts', g.timeouts || 0);
 
     if (data.timeline) drawChart(data.timeline);
-    if (data.skills) renderTable(data.skills);
+    if (data.skills) {
+      renderTable(data.skills);
+      showIdleCTA(countIdle(data.skills));
+    }
   }
 
   function updateSystem(sys) {
@@ -333,6 +371,14 @@
   }
 
   // Init
+  // Respect show_star_tip config
+  var showTips = document.body.getAttribute('data-show-star-tip') !== 'false';
+  if (!showTips) {
+    var el;
+    el = document.getElementById('star-link'); if (el) el.classList.add('hidden');
+    el = document.getElementById('stats-cta'); if (el) el.classList.add('hidden');
+    el = document.getElementById('idle-cta'); if (el) el.classList.add('hidden');
+  }
   setLang(lang);
   fetch('/api/stats').then(function (r) { return r.json(); }).then(updateUI).catch(function () {});
   fetchSystem();

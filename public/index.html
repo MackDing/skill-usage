@@ -6,10 +6,13 @@
   <title>Skill Usage Dashboard</title>
   <link rel="stylesheet" href="/css/dashboard.css">
 </head>
-<body>
+<body data-show-star-tip="true">
   <header class="topbar">
     <h1 id="title">Skill Usage Dashboard</h1>
     <div class="topbar-right">
+      <a id="star-link" class="star-link" href="https://github.com/MackDing/skill-usage" target="_blank" rel="noopener" title="Support continuous iteration of Skill-Usage">
+        ⭐ Star Repo
+      </a>
       <span id="demo-badge" class="badge demo-badge hidden">DEMO MODE</span>
       <span id="connection-badge" class="badge connected">Connected</span>
       <button id="lang-toggle" class="lang-btn">中文</button>
@@ -44,6 +47,10 @@
       </div>
     </section>
 
+    <div id="stats-cta" class="cta-banner">
+      💡 If Skill-Usage helps you trim useless skills, please STAR this repo.
+    </div>
+
     <section class="chart-section">
       <h2 data-key="timeline24h">24h Timeline</h2>
       <canvas id="timeline-chart" width="900" height="280"></canvas>
@@ -74,6 +81,10 @@
         </table>
       </div>
     </section>
+
+    <div id="idle-cta" class="cta-banner idle-cta hidden">
+      You detected <strong id="idle-count">0</strong> idle useless skills. If this saves dev time, please STAR the repo.
+    </div>
 
     <section class="system-section">
       <h2 data-key="systemStatus">System Status</h2>

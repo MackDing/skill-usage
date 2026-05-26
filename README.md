@@ -1,8 +1,12 @@
-# Skill-Usage
+# ⭐ Skill-Usage — Zero-Dependency AI Skill Call Real-Time Dashboard
 
-**AI Agent Skill Call Monitor — Zero Dependencies, Real-Time, Cross-Platform**
+[![Stars](https://img.shields.io/github/stars/MackDing/skill-usage?style=social)](https://github.com/MackDing/skill-usage)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A lightweight monitoring dashboard for AI agent skill calls. Supports **OpenClaw, Hermes-Agent, Claude Code, Codex** and any JSONL-based agent framework.
+Monitor **OpenClaw / Hermes-Agent / Claude Code / Codex** skill calls, eliminate redundant & invalid skills. Zero dependencies, pure Node.js + vanilla web.
+
+> 💡 **If Skill-Usage helps you trim useless skills, please STAR this repo.** Your star drives continuous updates & wider Agent compatibility.
+> 【中文】若本工具帮你甄别无效技能，欢迎点亮 Star 支持项目持续迭代。
 
 ## Why
 
@@ -76,6 +80,24 @@ skill-usage/
 ├── logs/                 # JSONL log storage (gitignored)
 └── README.md
 ```
+
+## Usage Tips
+
+1. Run with `--demo` first to see how the dashboard looks
+2. Point `--watch` at your agent's session log directory
+3. Sort the skill table by **Failure Rate** to find broken skills
+4. Sort by **Calls** descending to see your core skill stack
+5. Skills with 0 calls = idle, safe to remove
+
+## Support
+
+**If Skill-Usage solves your skill redundancy problem:**
+
+⭐ **[Star on GitHub](https://github.com/MackDing/skill-usage)**
+
+We will keep adding Agent compatibility, alert features, and multi-terminal client updates.
+
+【支持项目】工具解决技能冗余问题请点亮 Star，后续持续新增 Agent 兼容、告警、桌面客户端等功能。
 
 ## License
 

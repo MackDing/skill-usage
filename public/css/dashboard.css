@@ -82,6 +82,22 @@ body {
 }
 .lang-btn:hover { background: var(--border); }
 
+.star-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 14px;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 6px;
+  color: #ffd700;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.star-link:hover { background: rgba(255, 215, 0, 0.2); border-color: #ffd700; }
+
 .dashboard {
   max-width: 1200px;
   margin: 0 auto;
@@ -285,4 +301,25 @@ body {
   .dashboard { padding: 14px; }
   .stats-row { grid-template-columns: repeat(2, 1fr); }
   .topbar { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+/* Star CTA Banner */
+.cta-banner {
+  background: rgba(255, 215, 0, 0.06);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  margin-bottom: 28px;
+  font-size: 0.85rem;
+  color: #ffd700;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.idle-cta {
+  background: rgba(0, 212, 170, 0.06);
+  border-color: rgba(0, 212, 170, 0.25);
+  color: var(--accent);
+  margin-top: 0;
+  margin-bottom: 28px;
 }

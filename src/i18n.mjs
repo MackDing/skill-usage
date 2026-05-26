@@ -117,3 +117,23 @@ export function detectLang(acceptLanguage) {
 export function getStrings(lang) {
   return strings[lang] || strings.en;
 }
+
+// Star CTA strings
+export const STAR_URL = 'https://github.com/MackDing/skill-usage';
+
+export const starCTA = {
+  en: {
+    tip: 'If Skill-Usage helps you trim useless skills, please STAR this repo.',
+    idleFound: 'You detected {count} idle useless skills. If this saves dev time, please STAR the repo.',
+    demoTip: 'Demo data loaded. Test skill analysis. Star repo if satisfied.',
+    navLabel: '\u2b50 Star',
+    navHover: 'Support continuous iteration of Skill-Usage.',
+  },
+  zh: {
+    tip: '若本工具帮你甄别无效技能，欢迎点亮 Star 支持项目持续迭代。',
+    idleFound: '已检测出 {count} 项闲置无效技能，若为你节约开发时间，欢迎点亮Star。',
+    demoTip: '演示数据加载完成，体验技能分析效果，满意可Star支持。',
+    navLabel: '\u2b50 \u70b9\u4eae',
+    navHover: '支持Skill-Usage项目持续迭代。',
+  },
+};
