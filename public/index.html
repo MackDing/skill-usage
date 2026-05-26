@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Usage Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="title">Skill Usage Dashboard</h1>
+    <div class="topbar-right">
+      <span id="demo-badge" class="badge demo-badge hidden">DEMO MODE</span>
+      <span id="connection-badge" class="badge connected">Connected</span>
+      <button id="lang-toggle" class="lang-btn">中文</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="stats-row" id="stats-cards">
+      <div class="stat-card">
+        <div class="stat-label" data-key="totalCalls">Total Calls</div>
+        <div class="stat-value" id="val-totalCalls">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-key="avgDuration">Avg Duration</div>
+        <div class="stat-value" id="val-avgDuration">0ms</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-key="successRate">Success Rate</div>
+        <div class="stat-value" id="val-successRate">100%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-key="activeNow">Active Now</div>
+        <div class="stat-value" id="val-activeNow">0</div>
+      </div>
+      <div class="stat-card error-card">
+        <div class="stat-label" data-key="errors">Errors</div>
+        <div class="stat-value" id="val-errors">0</div>
+      </div>
+      <div class="stat-card error-card">
+        <div class="stat-label" data-key="timeouts">Timeouts</div>
+        <div class="stat-value" id="val-timeouts">0</div>
+      </div>
+    </section>
+
+    <section class="chart-section">
+      <h2 data-key="timeline24h">24h Timeline</h2>
+      <canvas id="timeline-chart" width="900" height="280"></canvas>
+    </section>
+
+    <section class="table-section">
+      <h2 data-key="skillRanking">Skill Ranking</h2>
+      <div class="table-wrap">
+        <table id="skill-table">
+          <thead>
+            <tr>
+              <th data-key="name" class="sortable" data-sort="name">Name</th>
+              <th data-key="calls" class="sortable" data-sort="calls">Calls</th>
+              <th data-key="avgDuration" class="sortable" data-sort="avgDuration">Avg</th>
+              <th data-key="p95Duration" class="sortable" data-sort="p95Duration">P95</th>
+              <th data-key="maxDuration" class="sortable" data-sort="maxDuration">Max</th>
+              <th data-key="minDuration" class="sortable" data-sort="minDuration">Min</th>
+              <th data-key="failures" class="sortable" data-sort="failures">Failures</th>
+              <th data-key="failureRate" class="sortable" data-sort="failureRate">Fail%</th>
+              <th data-key="models">Models</th>
+              <th data-key="sessions">Sessions</th>
+              <th data-key="lastCalled" class="sortable" data-sort="lastCalled">Last Called</th>
+            </tr>
+          </thead>
+          <tbody id="skill-tbody">
+            <tr><td colspan="11" class="empty-row" data-key="noData">No data yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="system-section">
+      <h2 data-key="systemStatus">System Status</h2>
+      <div class="system-grid" id="system-grid">
+        <div class="sys-item"><span class="sys-label" data-key="pid">PID</span><span class="sys-value" id="sys-pid">-</span></div>
+        <div class="sys-item"><span class="sys-label" data-key="startTime">Start Time</span><span class="sys-value" id="sys-startTime">-</span></div>
+        <div class="sys-item"><span class="sys-label" data-key="uptime">Uptime</span><span class="sys-value" id="sys-uptime">-</span></div>
+        <div class="sys-item"><span class="sys-label" data-key="watchPath">Watch Path</span><span class="sys-value" id="sys-watchPath">-</span></div>
+        <div class="sys-item"><span class="sys-label" data-key="monitoringStatus">Monitoring</span><span class="sys-value" id="sys-monitoringStatus">-</span></div>
+        <div class="sys-item"><span class="sys-label" data-key="lastHeartbeat">Last Heartbeat</span><span class="sys-value" id="sys-lastHeartbeat">-</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

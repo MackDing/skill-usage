@@ -1,0 +1,13 @@
+{
+  "name": "skill-usage",
+  "version": "1.0.0",
+  "description": "Skill-Usage monitoring dashboard - zero dependencies",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "demo": "node src/server.mjs --demo"
+  },
+  "keywords": ["monitoring", "dashboard", "skills"],
+  "license": "MIT",
+  "type": "module"
+}
